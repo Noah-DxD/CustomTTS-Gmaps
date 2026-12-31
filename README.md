@@ -1,11 +1,26 @@
 # CustomTTS Gmaps
 
-Play prepared Japanese navigation instructions in a custom voice using [AniTTS](https://github.com/Noah-DxD/AniTTS). When a recording matches a direction, the client plays it. Otherwise, Maps handles the instruction using its own fallback voice. The voice library works offline. Maps may still require an internet connection.
+A modified Google Maps client that plays Japanese directions in a voice you made with [AniTTS](https://github.com/Noah-DxD/AniTTS).
 
-**Private research build · Coverage11**
-Keep this repository and its release files private. Public distribution is pending permission from Google. Do not mirror the APK or share it outside the authorized test group.
+**[Download the Coverage11 APK](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/coverage11/CustomTTS-Gmaps-Coverage11.apk)** · [Installation](#installation) · [AniTTS for Android](https://github.com/Noah-DxD/AniTTS#installation) · [AniTTS Studio for Windows](https://github.com/Noah-DxD/AniTTS-Studio#installation) · [Releases](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases)
 
-## What you need
+**Private research build.** Keep this repository and its release files within the authorized test group. Public distribution is pending permission from Google. Please don't mirror or share the APK.
+
+## Why I built it
+
+I could play a whole library of directions in AniTTS, but the moment I started a route, Google Maps went back to its own voice. Changing the default speech engine on Android didn't change that.
+
+This is the part that connects the two apps. When Maps asks for a direction, AniTTS looks for a recording in the active voice pack. If it finds one, you hear your custom voice. If it doesn't, Maps can still give you the direction in its usual voice.
+
+## Features
+
+- Play prepared Japanese directions without waiting for a speech model at each turn.
+- Look up upcoming instructions and keep departure audio ready.
+- Switch packs or change how often the wording varies in AniTTS without reinstalling Maps.
+
+The recordings work offline. Maps may still need an internet connection for the route.
+
+## What I've tested
 
 | Component | Tested configuration |
 | --- | --- |
@@ -15,22 +30,39 @@ Keep this repository and its release files private. Public distribution is pendi
 | Supporting services | Compatible MicroG-RE setup, version 7.3.0 on the test phone |
 | Optional car display | Factory wired Android Auto in a 2021 Audi Q2 |
 
-The APK contains the modified Maps client only. It does not include AniTTS, MicroG-RE or a voice library. The separate AniTTS 0.10.0 public beta still needs end-to-end testing with this client.
+I heard the custom voice through the Audi's speakers with this setup. I haven't verified the public AniTTS 1.0.0 build end to end with Coverage11 or confirmed wireless playback on the aftermarket receiver.
 
-## Set up the phone
+## Installation
 
-1. **Get the client.** Sign in with an authorized GitHub account and open the [Coverage11 release](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/tag/coverage11). Download `CustomTTS-Gmaps-Coverage11.apk` and `SHA256SUMS.txt`. The source archives do not contain the APK.
-2. **Verify the file.** In PowerShell, run `Get-FileHash .\CustomTTS-Gmaps-Coverage11.apk -Algorithm SHA256` and compare the result with the checksum file. Stop if the values differ.
-3. **Install the APK** using the Android installer on an authorized test device. Keep Android security checks enabled. If Android reports a signing conflict, stop and check the existing build before removing anything. The client uses `app.morphe.android.apps.maps` and can appear under the same Maps label as the official app.
-4. **Prepare a voice.** Use an existing Japanese `.anv` file or make one with [AniTTS Studio for Windows](https://github.com/Noah-DxD/AniTTS-Studio/releases). Use only recordings you have permission to reproduce. In AniTTS, choose **Navigation → Voices → Add from a file**. Select the library, activate it and preview a recording.
-5. **Connect the apps.** Stay in Navigation mode. If your AniTTS build offers **Home → Maps integration → Allow Maps access**, verify the client before granting access. The earlier private build identifies the client by package name.
-6. **Check guidance.** Open the modified Maps client. Set the app language and guidance voice to Japanese, keep speech speed at 100% and enable spoken directions. While parked, check a familiar instruction with a known recording. Keep the fallback voice available.
+The APK contains the Maps client only. You'll need AniTTS, a Japanese voice pack and compatible services on the same Android profile. Windows is optional.
+
+### 1. Get a voice playing in AniTTS
+
+1. If your private AniTTS build already works, keep it. It can conflict with the public build because both use the same Android provider. Read the [upgrade notes](https://github.com/Noah-DxD/AniTTS/blob/main/docs/SETUP.md#moving-from-an-earlier-version) before changing anything.
+2. On a new test phone, follow the [AniTTS installation guide](https://github.com/Noah-DxD/AniTTS#installation). If you already have a Japanese `.anv` file, put it in **Downloads** and skip to step 4.
+3. To make a pack, use [Studio on your phone](https://github.com/Noah-DxD/AniTTS/blob/main/docs/SETUP.md#make-a-library-on-android) or [AniTTS Studio on Windows](https://github.com/Noah-DxD/AniTTS-Studio#create-your-first-voice-pack). Use a voice you have permission to reproduce. Review the directions. On Android, choose **Install** and **Use this voice in Navigation**. On Windows, choose **Export approved .anv** and [copy the file to your phone](https://github.com/Noah-DxD/AniTTS-Studio#play-the-pack-on-android).
+4. If you already activated a pack on the phone, skip to step 5. Otherwise, in AniTTS, tap **Set up Navigation** or **Home → Switch to Navigation**. Open **Voices → Add from a file → Choose a file**. Pick the `.anv` file from **Downloads**, choose an edition and tap **Install**.
+5. Check the active voice on **Home**. To change it, tap **Voices → Manage → Use this voice**. Try **Home → Play a sample**. Once you hear the right voice, leave AniTTS in Navigation mode.
+
+### 2. Install Coverage11
+
+1. Confirm your test phone has the compatible services listed [above](#what-ive-tested). Sign in to GitHub with an authorized account. Open the [Coverage11 release](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/tag/coverage11) and download `CustomTTS-Gmaps-Coverage11.apk` and `SHA256SUMS.txt` under **Assets**. The source archives don't contain the APK.
+2. To check the download on Windows, open the folder in File Explorer, type **powershell** in the address bar and press Enter. Run `Get-FileHash .\CustomTTS-Gmaps-Coverage11.apk -Algorithm SHA256`. Compare the hash with the APK entry in `SHA256SUMS.txt`. Stop if they differ.
+3. If you downloaded the APK on a PC, unlock the phone, connect a USB data cable and select **File transfer** on the phone. Copy the APK to **Internal storage → Download**.
+4. On the phone, open **Files → Downloads**, tap the APK and choose **Install**. Keep Android security checks enabled. If Android reports a signing conflict, stop and check the existing build before removing anything.
+5. Make sure you're opening the right app. Both clients can appear as **Maps**. The package for Coverage11 is `app.morphe.android.apps.maps`.
+
+### 3. Connect the apps
+
+1. Open **AniTTS → Home → Maps integration** and look for **Client detected**. Verify the source, package and signing fingerprint with the provider before choosing **Allow Maps access**. The older private build identifies the client by package name and may lack this button.
+2. In Coverage11, set the app language and guidance voice to Japanese. Set speech speed to **100%**, unmute spoken directions and keep the fallback voice available.
+3. While parked, use a preview or a supported simulated route to try a direction you know is in your pack. Check playback on AniTTS Home if available. Hearing the usual Maps voice for a missing recording is expected.
 
 ## Android Auto
 
-First confirm playback on the phone. While parked, connect the phone to the vehicle, open the car launcher and select the modified Maps client if available. If two apps share the Maps label, check the package in the phone’s app information. Confirm a known custom recording through the car speakers before relying on the setup.
+Check phone playback first. With the car parked, connect the phone, open the Android Auto launcher and select the modified client if it's listed. Check for a familiar recording through the car speakers.
 
-The owner confirmed custom speech over wired Android Auto in the Audi Q2. An earlier installation was absent from both car launchers. Wireless playback on the aftermarket receiver remains unconfirmed. Phone installation alone does not guarantee Android Auto eligibility.
+An earlier installation was missing from both car launchers. Installing the APK on the phone doesn't guarantee that Android Auto will show it. If the client is missing, use a supported navigation app.
 
 ## Troubleshooting
 
@@ -43,6 +75,12 @@ The owner confirmed custom speech over wired Android Auto in the Audi Q2. An ear
 | Wrong, delayed or silent guidance | Stop using the custom voice and return to standard navigation. Review the recording while parked. |
 
 To revert, select official Maps and revoke access in AniTTS where available. Back up any local data before uninstalling the modified client. Do not post personal routes, account details, recordings or device identifiers in reports.
+
+## Special thanks
+
+- **Maps integration** · [FangKampanat’s gmaps-patches](https://github.com/fangkampanat/gmaps-patches), [Morphe](https://github.com/MorpheApp/morphe-patches), [bearinmindcat](https://github.com/bearinmindcat/morphe-patches) and [JohninNL’s Dutch App Patches](https://codeberg.org/JohninNL/nl-morphe-patches)
+- **Google services compatibility** · [microG](https://github.com/microg/GmsCore), [ReVanced GmsCore](https://github.com/ReVanced/GmsCore) and [Morphe microG, formerly MicroG-RE](https://github.com/MorpheApp/morphe-microg)
+- **Android Auto testing** · [GitMag’s UnknownAuto](https://github.com/GitMag/UnknownAuto) and [Shizuku](https://github.com/RikkaApps/Shizuku)
 
 ## Source and distribution
 
