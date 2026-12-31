@@ -46,6 +46,8 @@ The APK contains the Maps client only. You'll need AniTTS, a Japanese voice pack
 
 ### 2. Install Coverage11
 
+**Using Android Auto?** Read the [Android Auto installation notes](#android-auto) before choosing how to install the verified APK. The regular installer in step 4 worked for phone playback but the client didn't appear in my car.
+
 1. Confirm your test phone has the compatible services listed [above](#what-ive-tested). Sign in to GitHub with an authorized account. Open the [Coverage11 release](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/tag/coverage11) and download `CustomTTS-Gmaps-Coverage11.apk` and `SHA256SUMS.txt` under **Assets**. The source archives don't contain the APK.
 2. To check the download on Windows, open the folder in File Explorer, type **powershell** in the address bar and press Enter. Run `Get-FileHash .\CustomTTS-Gmaps-Coverage11.apk -Algorithm SHA256`. Compare the hash with the APK entry in `SHA256SUMS.txt`. Stop if they differ.
 3. If you downloaded the APK on a PC, unlock the phone, connect a USB data cable and select **File transfer** on the phone. Copy the APK to **Internal storage → Download**.
@@ -60,9 +62,19 @@ The APK contains the Maps client only. You'll need AniTTS, a Japanese voice pack
 
 ## Android Auto
 
-Check phone playback first. With the car parked, connect the phone, open the Android Auto launcher and select the modified client if it's listed. Check for a familiar recording through the car speakers.
+AniTTS runs on your phone. The app you're looking for on the car screen is **CustomTTS Gmaps**. You don't install an APK on the car itself.
 
-An earlier installation was missing from both car launchers. Installing the APK on the phone doesn't guarantee that Android Auto will show it. If the client is missing, use a supported navigation app.
+When I installed the modified Maps APK with the normal Android installer, it worked on my phone but **only the official Maps app appeared in Android Auto**. I used **UnknownAuto** for the Maps APK in the setup that worked over USB in my 2021 Audi Q2.
+
+**[Installation guide](https://github.com/GitMag/UnknownAuto#install-unknownauto)** · UnknownAuto on GitHub
+
+The guide covers UnknownAuto and [Shizuku](https://github.com/RikkaApps/Shizuku). Review the permissions they request before proceeding. AniTTS itself needs neither tool. The Maps APK is still private.
+
+1. On your phone, check that the custom voice plays in the modified Maps app.
+2. With the car parked, connect the phone and open the Android Auto app launcher. Look for the modified Maps app.
+3. If it appears, open it and check that you hear a familiar instruction through the car speakers. If you only see the official Maps app, use a supported navigation app.
+
+I used a private AniTTS build on a Galaxy S25 Ultra. I haven't verified this with public AniTTS 1.0.0 or a wireless connection.
 
 ## Troubleshooting
 
