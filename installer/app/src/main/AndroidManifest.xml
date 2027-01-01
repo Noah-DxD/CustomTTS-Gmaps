@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <queries>
+        <package android:name="app.revanced.android.gms"/>
+        <package android:name="app.morphe.android.apps.maps"/>
+        <package android:name="dev.animetts.beta"/>
+        <package android:name="dev.animetts"/>
+    </queries>
+    <application android:name=".Setup" android:label="@string/app_name"
+        android:icon="@drawable/ic_setup" android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/no_session_transfer"
+        android:theme="@style/SetupTheme">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name=".InstallResult" android:exported="false"/>
+    </application>
+</manifest>

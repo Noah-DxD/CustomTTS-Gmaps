@@ -36,7 +36,10 @@ I heard the custom voice through the Audi's speakers with this setup. I haven't 
 
 ## Installation
 
-The APK contains the Maps client only. You'll need AniTTS, a Japanese voice pack and compatible services on the same Android profile. Windows is optional.
+Install AniTTS and a Japanese voice pack on the same Android profile as Maps. Windows is optional.
+
+- **CustomTTS-Gmaps-Setup.apk** bundles MicroG RE and Maps. If you have this installer, use the [Setup guide](installer/README.md) instead of step 2 below. Skip an app if Setup already shows it as verified.
+- **CustomTTS-Gmaps-Coverage11.apk** is the standalone Maps client linked above. Use it if you have compatible services installed already.
 
 ### 1. Get a voice playing in AniTTS
 

@@ -1,0 +1,5 @@
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+app/src/main/assets/payload.properties text eol=lf
+# Preserve the original copies of third-party license texts, including their whitespace.
+app/src/main/assets/notices/microg/* -text -whitespace
