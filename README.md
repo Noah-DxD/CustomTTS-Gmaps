@@ -2,11 +2,11 @@
 
 A modified Google Maps client that plays Japanese directions in a voice you made with [AniTTS](https://github.com/Noah-DxD/AniTTS).
 
-**[Download the Coverage11 APK](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/coverage11/CustomTTS-Gmaps-Coverage11.apk)** · [Installation](#installation) · [AniTTS for Android](https://github.com/Noah-DxD/AniTTS#installation) · [AniTTS Studio for Windows](https://github.com/Noah-DxD/AniTTS-Studio#installation) · [Releases](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases)
+**[Download Setup · Maps + microG](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/CustomTTS-Gmaps-Setup.apk)** · [Standalone Maps APK](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/CustomTTS-Gmaps-Coverage11.apk) · [Checksums](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/SHA256SUMS.txt) · [Installation](#installation) · [Android Auto](#android-auto)
 
-**Coverage11** · [Download SHA256SUMS.txt](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/coverage11/SHA256SUMS.txt) · [Android Auto setup](#android-auto)
+For a new phone, get **Setup**. It includes both apps and checks what's installed before asking you to install anything. If you already have Coverage11 and MicroG RE working, you can skip this release.
 
-You'll need [AniTTS](https://github.com/Noah-DxD/AniTTS#installation) and a Japanese voice pack on your phone. If you can already play a sample, [skip to installing Maps](#2-install-coverage11).
+[AniTTS for Android](https://github.com/Noah-DxD/AniTTS#installation) · [AniTTS Studio for Windows](https://github.com/Noah-DxD/AniTTS-Studio#installation) · [Releases](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases)
 
 ## Why I built it
 
@@ -38,8 +38,12 @@ I heard the custom voice through the Audi's speakers with this setup. I haven't 
 
 Install AniTTS and a Japanese voice pack on the same Android profile as Maps. Windows is optional.
 
-- **CustomTTS-Gmaps-Setup.apk** bundles MicroG RE and Maps. If you have this installer, use the [Setup guide](installer/README.md) instead of step 2 below. Skip an app if Setup already shows it as verified.
-- **CustomTTS-Gmaps-Coverage11.apk** is the standalone Maps client linked above. Use it if you have compatible services installed already.
+| Download one file | When to use it |
+| --- | --- |
+| [CustomTTS-Gmaps-Setup.apk](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/CustomTTS-Gmaps-Setup.apk) · 251 MiB | Recommended for a new phone. Includes MicroG RE 7.3.0 and Maps Coverage11. |
+| [CustomTTS-Gmaps-Coverage11.apk](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/CustomTTS-Gmaps-Coverage11.apk) · 283 MiB | Maps only. Use this if you already have compatible services or need the original APK. |
+
+Setup compresses the files for download. Both options install the same signed Maps APK.
 
 ### 1. Get a voice playing in AniTTS
 
@@ -51,13 +55,23 @@ Install AniTTS and a Japanese voice pack on the same Android profile as Maps. Wi
 
 ### 2. Install Coverage11
 
-**Using Android Auto?** Read the [Android Auto installation notes](#android-auto) before choosing how to install the verified APK. The regular installer in step 4 worked for phone playback but the client didn't appear in my car.
+**Using Android Auto?** Read the [car setup notes](#android-auto) first. I tested Setup on a phone and an emulator. I haven't verified car recognition with this installer.
 
-1. Confirm your phone has the compatible services listed [above](#what-ive-tested). Download [CustomTTS-Gmaps-Coverage11.apk](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/coverage11/CustomTTS-Gmaps-Coverage11.apk) and [SHA256SUMS.txt](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/coverage11/SHA256SUMS.txt) into the same folder. You can also find both under **Assets** on the [Coverage11 release page](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/tag/coverage11).
-2. To check the download on Windows, open the folder in File Explorer, type **powershell** in the address bar and press Enter. Run `Get-FileHash .\CustomTTS-Gmaps-Coverage11.apk -Algorithm SHA256`. Compare the hash with the APK entry in `SHA256SUMS.txt`. Stop if they differ.
-3. If you downloaded the APK on a PC, unlock the phone, connect a USB data cable and select **File transfer** on the phone. Copy the APK to **Internal storage → Download**.
-4. On the phone, open **Files → Downloads**, tap the APK and choose **Install**. Keep Android security checks enabled. If Android reports a signing conflict, stop and check the existing build before removing anything.
-5. Make sure you're opening the right app. Both clients can appear as **Maps**. The package for Coverage11 is `app.morphe.android.apps.maps`.
+1. Choose one APK from the [download table](#installation). Save [SHA256SUMS.txt](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/download/v1.1.0/SHA256SUMS.txt) alongside it.
+2. On Windows, open the folder in File Explorer, type **powershell** in the address bar and press Enter. Run `Get-FileHash .\CustomTTS-Gmaps-Setup.apk -Algorithm SHA256` or substitute the standalone filename. Compare the hash with the line for that file. Stop if they differ.
+3. If you used a PC, unlock the phone, connect a USB data cable, choose **File transfer** and copy the APK to **Internal storage → Download**.
+4. On your phone, open **Files → Downloads**, tap the APK and choose **Install**. Keep security checks on. If Android reports a signing conflict, keep the existing app and check its source.
+
+**If you downloaded Setup**
+
+1. Open **CustomTTS Setup**. If it says **Both apps are installed**, go straight to [Connect the apps](#3-connect-the-apps).
+2. If prompted, tap **Open install settings**, temporarily allow **CustomTTS Setup** and return.
+3. Tap **Install MicroG RE**, confirm in Android and wait for verification. Then tap **Install CustomTTS Gmaps** and confirm **Maps**. Setup skips verified apps.
+4. When both cards are checked, turn off the temporary permission under **Review install permission**. You can uninstall **CustomTTS Setup** and delete its downloaded APK. Keep **MicroG RE** and **Maps**. See the [Setup guide](installer/README.md) for troubleshooting.
+
+**If you downloaded standalone Maps**
+
+Make sure you already have compatible microG services. Both Maps apps can appear as **Maps**. The package for Coverage11 is `app.morphe.android.apps.maps`.
 
 ### 3. Connect the apps
 
