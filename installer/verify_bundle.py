@@ -29,6 +29,20 @@ def verify_app(tools, path, package, code, signer):
     print(package, "verified")
 
 
+def verify_notices(archive):
+    root = Path(__file__).resolve().parent
+    notices = root / "app/src/main/assets/notices"
+    expected = {"maps/LICENSE": root.parent / "LICENSE", "maps/NOTICE": root.parent / "NOTICE"}
+    for entry in ("README.txt", "microg/LICENSE", "microg/Apache-2.0.txt",
+                  "microg/CC-BY-4.0.txt", "microg/CC0-1.0.txt"):
+        expected[entry] = notices / entry
+    for name, path in expected.items():
+        embedded = archive.read("assets/notices/" + name)
+        # Windows checkouts may use CRLF for notices tracked as text.
+        require(embedded.strip() and embedded.splitlines() == path.read_bytes().splitlines(),
+                "Missing or modified notice: " + name)
+
+
 def main():
     if len(sys.argv) != 4:
         raise SystemExit("Usage: python verify_bundle.py SETUP.apk BUILD_TOOLS_DIR EXPECTED_SETUP_CERT_SHA256")
@@ -42,8 +56,7 @@ def main():
         apks = sorted(n for n in names if n.lower().endswith(".apk"))
         require(apks == ["assets/maps.apk", "assets/microg.apk"], "Incorrect embedded APK list")
         require(archive.read("assets/payload.properties") == source.read_bytes(), "Embedded pins changed")
-        for path in ["maps/LICENSE", "maps/NOTICE", "microg/LICENSE", "README.txt"]:
-            require(archive.getinfo("assets/notices/" + path).file_size > 0, "Empty notice")
+        verify_notices(archive)
         for key in ["microg", "maps"]:
             path = Path(work) / (key + ".apk")
             digest = hashlib.sha256()

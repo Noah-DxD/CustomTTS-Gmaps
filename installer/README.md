@@ -53,4 +53,12 @@ Before updating an input, verify the upstream release, supported package, signin
 
 ## Distribution
 
-Keep the bundle private pending distribution permission. The [microG release](https://github.com/MorpheApp/morphe-microg/tree/7.3.0) is unmodified. Its [license files](app/src/main/assets/notices/microg) and the Maps patch [license](../LICENSE) and [notice](../NOTICE) are packaged in the wrapper. Treat the signed installer as containing the entire Maps client when reviewing distribution rights.
+The installer contains the full Maps APK. Keep it private pending distribution permission.
+
+| Component | Source and notices |
+| --- | --- |
+| Coverage11 | The signed client is unchanged. The [license](../LICENSE) and [Morphe notice](../NOTICE) for the applicable patch source are under `assets/notices/maps/`. |
+| MicroG RE 7.3.0 | The unmodified [upstream APK](https://github.com/MorpheApp/morphe-microg/releases/tag/7.3.0) retains its own notices. Setup includes the [Apache 2.0 license](app/src/main/assets/notices/microg/LICENSE) and the [additional license texts](app/src/main/assets/notices/microg) from that tag. |
+| Gradle 8.7 | Build tooling only. The wrapper ships with this repository. See the [distribution license](gradle/LICENSE) and [notice](gradle/NOTICE). |
+
+The [bundle verifier](verify_bundle.py) checks the embedded notices against their source copies, in addition to the package names, signatures, versions and file hashes. Verify an older signed bundle from the corresponding source revision.

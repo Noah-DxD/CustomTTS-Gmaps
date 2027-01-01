@@ -32,7 +32,7 @@ The recordings work offline. Maps may still need an internet connection for the 
 | Supporting services | Compatible MicroG-RE setup, version 7.3.0 on the test phone |
 | Optional car display | Factory wired Android Auto in a 2021 Audi Q2 |
 
-I heard the custom voice through the Audi's speakers with this setup. I haven't verified the public AniTTS 1.0.0 build end to end with Coverage11 or confirmed wireless playback on the aftermarket receiver.
+I heard the custom voice through the Audi's speakers with this setup. The [installer tests](installer/README.md#verification-record) cover installation and app detection. The car test used an earlier installation.
 
 ## Installation
 
@@ -93,7 +93,7 @@ The guide covers UnknownAuto and [Shizuku](https://github.com/RikkaApps/Shizuku)
 2. With the car parked, connect the phone and open the Android Auto app launcher. Look for the modified Maps app.
 3. If it appears, open it and check that you hear a familiar instruction through the car speakers. If you only see the official Maps app, use a supported navigation app.
 
-I used a private AniTTS build on a Galaxy S25 Ultra. I haven't verified this with public AniTTS 1.0.0 or a wireless connection.
+I haven't yet confirmed car playback with the bundled installer, public AniTTS 1.0.1 or a wireless connection.
 
 ## Troubleshooting
 
@@ -115,8 +115,12 @@ To revert, select official Maps and revoke access in AniTTS where available. Bac
 
 ## Source and distribution
 
+[Release v1.1.0](https://github.com/Noah-DxD/CustomTTS-Gmaps/releases/tag/v1.1.0) adds the installer and keeps the original client. The setup app has its own version, 1.0.0. It installs the same signed Coverage11 APK as the standalone download. [Build and verify Setup](installer/README.md#rebuild).
+
 The Kotlin adapter updates an existing Phase 9 research client. The Java extension handles recording requests, upcoming instructions and departure caching. This snapshot requires the separate research build environment and cannot rebuild the client from stock Maps on its own.
 
-[LICENSE](LICENSE) and [NOTICE](NOTICE) cover the applicable patch source. They do not grant rights to Google Maps. This independent project is not affiliated with or endorsed by Google.
+[LICENSE](LICENSE) and [NOTICE](NOTICE) cover the applicable patch source. Keep the Morphe attribution and modification notices with the source. These files do not grant rights to Google Maps.
+
+The bundled installer also includes the unchanged [MicroG RE 7.3.0 release](https://github.com/MorpheApp/morphe-microg/releases/tag/7.3.0) with [its own license files](installer/app/src/main/assets/notices/microg). The [distribution notes](installer/README.md#distribution) distinguish the bundled files from build tools. This independent project is not affiliated with or endorsed by Google.
 
 Generated speech can be inaccurate or incomplete. Follow road signs, traffic laws and actual conditions. Configure and troubleshoot only while parked.
